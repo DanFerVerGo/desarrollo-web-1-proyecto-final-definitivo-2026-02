@@ -1,5 +1,4 @@
-//recibe una peli de la API y devuelve la tarjeta lista para insertar.
-//alHacerClick se llama cuando eligen la tarjeta (clic, Enter o espacio)
+//recibe una peli de la API y devuelve la tarjeta lista para insertar
 export function crearTarjeta(pelicula, alHacerClick) {
 
 
@@ -7,8 +6,12 @@ export function crearTarjeta(pelicula, alHacerClick) {
     const tarjeta = document.createElement("article");
     tarjeta.classList.add("card");
 
+
+
     const poster = document.createElement("div");
     poster.classList.add("poster");
+
+
 
     const imagen = document.createElement("img");
 
@@ -48,6 +51,8 @@ export function crearTarjeta(pelicula, alHacerClick) {
     titulo.textContent = pelicula.title;
 
 
+
+    
 
     
     titulo.title = pelicula.title;

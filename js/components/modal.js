@@ -1,12 +1,14 @@
 import { obtenerDetalles } from "../services/detalles.js";
 
 //ventana con la informacion completa de una peli.
-//se usa <dialog>, que ya cierra con Esc y bloquea el fondo
 const modal = document.getElementById("modal");
 
 const elementos = {
+    
     poster: document.getElementById("modal-poster"),
     titulo: document.getElementById("modal-titulo"),
+
+
     anio: document.getElementById("modal-anio"),
     generos: document.getElementById("modal-generos"),
     puntaje: document.getElementById("modal-puntaje"),
@@ -20,6 +22,8 @@ const elementos = {
 
 //para no pintar los datos de una peli anterior si llegan tarde
 let peliculaAbierta = null;
+
+
 
 
 //si el poster no carga se deja el cuadro gris

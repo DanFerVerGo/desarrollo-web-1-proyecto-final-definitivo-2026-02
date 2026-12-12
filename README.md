@@ -74,6 +74,9 @@ movies-app/
 
 El proyecto usa módulos de JavaScript (`import` y `export`), por eso no funciona abriendo `index.html` con doble clic. Hay que servirlo desde un servidor local. Algunas opciones:
 
+
+Con la extensión Live Server de VS Code: clic derecho sobre `index.html` y "Open with Live Server".
+
 Con npm (hay que tener Node.js instalado):
 
 ```
@@ -82,7 +85,7 @@ npm start
 
 Se abre solo en http://localhost:5500.
 
-Con la extensión Live Server de VS Code: clic derecho sobre `index.html` y "Open with Live Server".
+
 
 Con Python:
 

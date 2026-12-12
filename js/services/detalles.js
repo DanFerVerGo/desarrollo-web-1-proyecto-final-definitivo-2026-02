@@ -1,5 +1,5 @@
-//busca informacion extra de una peli (sinopsis, estudio, reparto)
-//en Wikidata y Wikipedia. Son APIs publicas y no necesitan llave.
+//busca informacion extra de una peli
+
 const URL_BUSQUEDA = "https://www.wikidata.org/w/api.php";
 const URL_SPARQL = "https://query.wikidata.org/sparql";
 const URL_WIKIPEDIA = "https://es.wikipedia.org/api/rest_v1/page/summary/";
@@ -56,11 +56,14 @@ async function buscarDetalles(pelicula) {
 //busca candidatos por titulo y se queda con el que coincide en año
 async function encontrarEnWikidata(titulo, anio) {
 
-    //"Merlina - Temporada 2" se busca como "Merlina"
+    
     const limpio = titulo.replace(/\s*-\s*temporada\s*\d+\s*$/i, "").trim();
 
-    //primero con el año (las descripciones de Wikidata suelen tenerlo)
+    //primero con el año
+
     let ids = await buscarIds(limpio + " " + anio);
+
+
     let peli = ids.length ? await elegirCandidato(ids, anio) : null;
 
     if (!peli) {
@@ -104,7 +107,9 @@ async function elegirCandidato(ids, anio) {
         }
         GROUP BY ?f ?enlaces ?articulo`;
 
+
     const filas = await consultarSparql(consulta);
+
 
     const candidatos = filas.map((fila) => ({
         id: fila.f.value.split("/").pop(),
@@ -114,13 +119,14 @@ async function elegirCandidato(ids, anio) {
         articulo: fila.articulo ? fila.articulo.value : null
     }));
 
-    //la mas conocida (mas articulos en Wikipedia) gana
+    //la mas conocida
     const porFama = (a, b) => b.enlaces - a.enlaces;
 
     //peliculas: el año de la API puede variar en 1 con el de Wikidata
     const peliculas = candidatos
         .filter((c) => !c.esSerie && Math.abs(c.anio - anio) <= 1)
         .sort(porFama);
+
 
     if (peliculas.length) {
         return peliculas[0];
@@ -154,7 +160,7 @@ async function obtenerEstudiosYReparto(id) {
         filas.filter((f) => f.tipo.value === "estudio").map((f) => f.nombreLabel.value)
     ).filter(tieneNombre);
 
-    //primero los que tienen orden en los creditos, despues los mas conocidos
+    
     const actores = filas
         .filter((f) => f.tipo.value === "actor")
         .map((f) => ({
@@ -172,7 +178,7 @@ async function obtenerEstudiosYReparto(id) {
 }
 
 
-//resumen del articulo de Wikipedia en español
+
 async function obtenerSinopsis(urlArticulo) {
 
     if (!urlArticulo) {
@@ -225,7 +231,8 @@ async function pedirJSON(url) {
 }
 
 
-//si Wikidata no tiene nombre para algo devuelve el codigo (Q123), se descarta
+
+
 function tieneNombre(nombre) {
 
     return !/^Q\d+$/.test(nombre);
