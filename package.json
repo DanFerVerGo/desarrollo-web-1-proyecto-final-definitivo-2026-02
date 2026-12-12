@@ -1,0 +1,10 @@
+{
+  "name": "movies-app",
+  "version": "1.0.0",
+  "description": "Catálogo de películas con JavaScript Vanilla que consume una API REST pública",
+  "private": true,
+  "scripts": {
+    "start": "npx http-server . -p 5500 -c-1 -o"
+  },
+  "license": "ISC"
+}

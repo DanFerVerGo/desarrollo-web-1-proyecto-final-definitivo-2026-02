@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Daniel Fernando Verdecia Goyeneche & Juan Diego Cardenas Acevedo">
+    <meta name="description" content="Pelis que consume una API REST publica, buenas bonitas y baratas.">
+
+    <title>Peliculas Piratas XD</title>
+
+    <link rel="icon" type="image/svg+xml" href="img/logo.jpg">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+
+    <!--copos de navidad-->
+    <div class="nieve" aria-hidden="true"></div>
+
+
+    <header>
+
+        <h1 class="logo">
+           Pelis los parceros Daniel Fernando Verdecia Goyeneche & Juan Diego Cardenas Acevedo
+        </h1>
+
+    </header>
+
+
+    <main>
+
+        <div class="barra">
+
+            <h2>Todas las pelis</h2>
+
+            <span id="resumen"></span>
+
+        </div>
+
+
+
+        <p id="cargando" class="estado" role="status">
+            Parce espere un momento...
+        </p>
+
+
+        <div id="error" class="estado" role="alert" hidden>
+
+            <p id="mensaje-error">Hay un error :,,c</p>
+
+
+            <button id="reintentar" type="button">
+
+                Reintentar
+            </button>
+
+
+        </div>
+
+        <!--tarjetas se crean desde js/views/home.js-->
+        <section id="grilla" class="grilla" aria-label="Listado de películas"></section>
+
+        <div id="paginacion"></div>
+
+    </main>
+
+
+    <!--detalles de la peli, se llena desde js/components/modal.js-->
+    <dialog id="modal" class="modal" aria-labelledby="modal-titulo">
+
+        <div class="modal-caja">
+
+            <button id="modal-cerrar" class="modal-cerrar" type="button" aria-label="Cerrar">&times;</button>
+
+            <div id="modal-poster" class="poster modal-poster">
+                <img src="" alt="">
+            </div>
+
+            <div class="modal-contenido">
+
+                <h2 id="modal-titulo"></h2>
+
+                <p class="modal-meta">
+                    <span><strong>Año de lanzamiento:</strong> <span id="modal-anio"></span></span>
+                    <span id="modal-puntaje" class="puntaje"></span>
+                </p>
+
+                <p id="modal-generos" class="modal-generos"></p>
+
+                <p id="modal-cargando" class="modal-cargando" role="status">Buscando info de la peli...</p>
+
+                <div id="modal-datos" hidden>
+
+                    <h3>Sinopsis</h3>
+                    <p id="modal-sinopsis"></p>
+
+                    <h3>Estudio</h3>
+                    <p id="modal-estudios"></p>
+
+                    <h3>Reparto</h3>
+                    <ul id="modal-reparto" class="modal-reparto"></ul>
+
+                    <p id="modal-aviso" class="modal-aviso" hidden></p>
+
+                    <p class="modal-fuente">Info de Wikidata y Wikipedia.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+
+    <footer>
+
+        <p>&copy; 
+            2026 pelis piraticas XD.
+        </p>
+
+    </footer>
+
+
+    <script type="module" src="js/main.js">
+
+    </script>
+
+
+
+</body>
+
+</html>
